@@ -6,20 +6,40 @@
 <meta name="tiktok-developers-site-verification" content="Oj6YQpTYqbOx2tNcBQMBTIjsFiflNuR6" />
 <title>LE BRIEF — Autorisation TikTok</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;background:#0E021F;color:#F8F5FA;line-height:1.7;text-align:center}
-h1{font-size:1.9em;border-bottom:2px solid #C6F232;padding-bottom:10px}
-.box{background:#2A0D4E;border:1px solid rgba(202,170,225,.28);border-radius:14px;padding:20px 24px;margin:20px 0;text-align:left}
-code{background:#0E021F;padding:2px 6px;border-radius:6px;color:#C6F232;word-break:break-all}
+body{font-family:Arial,Helvetica,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;background:#0E021F;color:#F8F5FA;line-height:1.6}
+h1{font-size:1.8em;border-bottom:2px solid #C6F232;padding-bottom:10px}
+.box{background:#2A0D4E;border:1px solid rgba(202,170,225,.28);border-radius:14px;padding:20px 24px;margin:18px 0}
+.code{display:block;background:#0E021F;border:1px dashed #C6F232;border-radius:10px;padding:14px;color:#C6F232;font-size:1.05em;word-break:break-all;margin:10px 0;user-select:all}
+button{background:#C6F232;color:#1A0B2E;border:0;border-radius:999px;padding:10px 20px;font-weight:700;font-size:1em;cursor:pointer}
 a{color:#C6F232}
+.err{color:#FF7A7A}
+small{color:#B79CE0}
 </style>
 </head>
 <body>
 <h1>LE BRIEF × TikTok</h1>
-<div class="box">
-<p>L'autorisation TikTok a été traitée. Tu peux fermer cette page.</p>
-<p>Si un code d'autorisation apparaît dans l'URL (<code>code=...</code>), copie-le et transmets-le à l'outil d'échange de jeton (ne le partage pas publiquement).</p>
-</div>
+<div class="box" id="box"><p>Lecture de la réponse TikTok…</p></div>
 <p><a href="index.html">Retour à l'accueil LE BRIEF</a></p>
-<p style="color:#B79CE0;font-size:.9em">Analyse à titre informatif — aucun gain garanti. Jeu responsable, 18+.</p>
+<p><small>Analyse à titre informatif — aucun gain garanti. Jeu responsable, 18+.</small></p>
+<script>
+(function(){
+  var q = new URLSearchParams(window.location.search);
+  var code = q.get('code');
+  var err = q.get('error');
+  var errDesc = q.get('error_description');
+  var box = document.getElementById('box');
+  if (code) {
+    box.innerHTML = '<p><strong>Autorisation accordée ✅</strong></p>' +
+      '<p>Copie ce code (valable quelques minutes) et envoie-le pour générer le jeton :</p>' +
+      '<code class="code" id="code">' + code.replace(/[<>&]/g,'') + '</code>' +
+      '<button onclick="navigator.clipboard.writeText(document.getElementById(\'code\').innerText);this.innerText=\'Copié !\'">Copier le code</button>';
+  } else if (err) {
+    box.innerHTML = '<p class="err"><strong>Erreur TikTok :</strong> ' + (errDesc || err).replace(/[<>&]/g,'') + '</p>' +
+      '<p><small>Code : ' + err.replace(/[<>&]/g,'') + '</small></p>';
+  } else {
+    box.innerHTML = '<p>Aucun code trouvé dans l\'URL. Relance l\'autorisation depuis l\'URL OAuth.</p>';
+  }
+})();
+</script>
 </body>
 </html>
